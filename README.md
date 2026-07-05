@@ -19,6 +19,45 @@ Tool Execution
 pip install agec
 ```
 
+To verify the package exactly as a PyPI user would install it on Windows
+PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install agec
+@'
+from agec import AGEC, Context, ExecutionPath, Intent
+
+decision = AGEC().validate(
+    Intent(type="send_price_list", source="pypi_smoke_test", confidence=0.91),
+    Context(
+        facts={
+            "price_list_status": "current",
+            "campaign_status": "active",
+            "customer_segment": "premium",
+        }
+    ),
+    ExecutionPath(
+        steps=[
+            "crm.read_customers",
+            "pricing.get_latest_list",
+            "crm.filter_segment",
+            "email.send_campaign",
+        ],
+        approved_path_id="price_campaign_v1",
+    ),
+)
+
+print(decision.status)
+'@ | .\.venv\Scripts\python -
+```
+
+Expected output:
+
+```text
+allow
+```
+
 ## Quick Start
 
 ```python
