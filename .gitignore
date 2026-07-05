@@ -14,6 +14,7 @@ ENV/
 
 # Build artifacts
 dist/
+dist-*/
 build/
 *.egg-info/
 *.egg

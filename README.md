@@ -58,6 +58,16 @@ Expected output:
 allow
 ```
 
+You can also run the installed CLI demo:
+
+```powershell
+agec-demo
+agec-demo --audit-file agec-demo-audit.jsonl
+```
+
+The demo runs deterministic `AGEC.validate(...)` scenarios and prints
+`allow`, `review`, `suspend`, `halt`, and `reauthorize` decisions.
+
 ## Quick Start
 
 ```python
@@ -211,6 +221,7 @@ If AGEC returns anything other than `allow`, the adapter raises
 
 ## Examples
 
+- `agec-demo`
 - `examples/cto_demo.py`
 - `examples/01_basic_validation.py`
 - `examples/02_block_bad_context.py`
