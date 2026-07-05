@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-07-05
+
+### Added
+
+- `agec-demo` console script restored using the current
+  `Intent + Context + ExecutionPath` API.
+
 ## [0.1.2] - 2026-07-05
 
 ### Fixed

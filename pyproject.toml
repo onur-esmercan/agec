@@ -1,6 +1,6 @@
 [project]
 name = "agec"
-version = "0.1.2"
+version = "0.1.3"
 description = "Pre-execution governance SDK for AI agents"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -23,6 +23,9 @@ classifiers = [
   "Topic :: Security",
 ]
 dependencies = []
+
+[project.scripts]
+agec-demo = "agec.demo:main"
 
 [project.optional-dependencies]
 openai = ["openai>=1.0"]
