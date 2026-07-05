@@ -9,22 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] — 2026-06-29
+### Added
+
+- PyPI installation smoke-test instructions that use `pip install agec` with
+  the current `AGEC.validate(...)` API.
+- Package maintainer metadata for the `onure` PyPI account.
+- Named OpenAI-style adapter helpers: `wrap_openai_tool` and `wrap_openai_call`.
+- Named LangGraph-style adapter helper: `wrap_langgraph_node`.
+- `AGECExecutionBlocked` exception for adapter-blocked executions.
+- Runnable examples for basic validation, blocked context, OpenAI-style guards,
+  LangGraph-style guards, audit logging, persisted audit lookup, local automation
+  blocking, sales campaign governance, and a CTO demo.
+
+## [0.1.0] - 2026-06-29
 
 ### Added
 
-- `AGEC` core data model with intent, execution path, data permissions, and lifecycle state machine.
-- `AGECStatus` enum with guarded transitions (`AGECTransitionError` raised on illegal moves).
-- `Policy` dataclass with allowlist checks for intents, tools, purposes, legal bases, and blocked data categories.
-- `DEFAULT_LEGAL_BASES` — GDPR Article 6 vocabulary built-in.
-- `AGECValidator` — deterministic, ordered validation pipeline with full audit recording.
-- `AuditLog` — append-only in-memory log with `save_json` / `load_json` for persistence and replay.
-- `@guard(...)` decorator — one-line governance enforcement; `Policy` and `AGECValidator` built once at decoration time.
-- `AGECBlockedError` — `PermissionError` subclass carrying the denial reason and AGEC context.
-- `validate()` — convenience function for one-shot validation.
-- `ExecutionPath.deterministic_hash()` — SHA-256 hash for replay verification.
-- Comprehensive test suite covering all validator checks, state machine, audit persistence, and guard decorator.
-- Full docstrings across all public classes and methods.
-
-[Unreleased]: https://github.com/onur-esmercan/agec/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/onur-esmercan/agec/releases/tag/v0.1.0
+- `AGEC` client for validating `Intent + Context + ExecutionPath` before tool execution.
+- `Intent`, `Context`, and `ExecutionPath` data models.
+- `GovernanceDecision` result object with `agec_id`, decision `status`, component scores, reason, and `audit_id`.
+- `AGECValidator` deterministic MVP decision table for `allow`, `review`, `suspend`, `halt`, and `reauthorize`.
+- `ApprovedPathRegistry` with default approved paths for price-campaign and coding-agent flows.
+- `AuditLog` append-only in-memory log with `save_json` / `load_json` JSONL persistence.
+- `AGEC.wrap_callable(...)` helper for guarding regular Python callables before execution.
+- `validate()` convenience function for one-shot validation.
+- `Context.deterministic_hash()` and `ExecutionPath.deterministic_hash()` helpers for replay verification.
+- Test suite covering validator decisions, custom approved paths, audit persistence, and adapter blocking behavior.
