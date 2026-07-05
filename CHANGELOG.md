@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-07-05
+
+### Fixed
+
+- Runtime `agec.__version__` now matches the published package version.
+
+## [0.1.1] - 2026-07-05
+
 ### Added
 
 - PyPI installation smoke-test instructions that use `pip install agec` with
