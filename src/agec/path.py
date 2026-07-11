@@ -42,4 +42,4 @@ class ApprovedPathRegistry:
         if approved_steps != execution_path.steps:
             return "halt", 0.0, "Execution path was modified from the approved path."
 
-        return "allow", 1.0, "Execution path validated."
+        return "proceed", 1.0, "Execution path validated."

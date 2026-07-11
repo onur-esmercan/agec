@@ -55,7 +55,7 @@ print(decision.status)
 Expected output:
 
 ```text
-allow
+proceed
 ```
 
 You can also run the installed CLI demo:
@@ -66,7 +66,7 @@ agec-demo --audit-file agec-demo-audit.jsonl
 ```
 
 The demo runs deterministic `AGEC.validate(...)` scenarios and prints
-`allow`, `review`, `suspend`, `halt`, and `reauthorize` decisions.
+`proceed`, `review`, `suspend`, `halt`, and `reauthorize` decisions.
 
 ## Quick Start
 
@@ -100,7 +100,7 @@ decision = agec.validate(
 )
 
 print(decision.status)
-# allow / review / suspend / halt / reauthorize
+# proceed / review / suspend / halt / reauthorize
 ```
 
 The decision is a structured object:
@@ -108,7 +108,7 @@ The decision is a structured object:
 ```json
 {
   "agec_id": "agec_123",
-  "status": "allow",
+  "status": "proceed",
   "intent_score": 0.91,
   "context_score": 0.88,
   "path_score": 1.0,
@@ -142,7 +142,7 @@ GovernanceDecision(status, reason, intent_score, context_score, path_score)
 | Context invalid | `suspend` |
 | Path unknown | `reauthorize` |
 | Path modified | `halt` |
-| All valid | `allow` |
+| All valid | `proceed` |
 
 ## Audit Log
 
@@ -175,7 +175,7 @@ guarded_tool = agec.wrap_callable(
 result = guarded_tool()
 ```
 
-The callable runs only when the decision status is `allow`.
+The callable runs only when the decision status is `proceed`.
 
 ## OpenAI and LangGraph Adapters
 
@@ -216,7 +216,7 @@ guarded_node = wrap_langgraph_node(
 )
 ```
 
-If AGEC returns anything other than `allow`, the adapter raises
+If AGEC returns anything other than `proceed`, the adapter raises
 `AGECExecutionBlocked` and the wrapped call is not executed.
 
 ## Examples

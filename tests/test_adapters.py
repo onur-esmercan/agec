@@ -41,7 +41,7 @@ def _path(path_id: str | None = "price_campaign_v1") -> ExecutionPath:
     )
 
 
-def test_openai_tool_wrapper_allows_valid_execution() -> None:
+def test_openai_tool_wrapper_proceeds_with_valid_execution() -> None:
     def send_campaign() -> str:
         return "sent"
 
@@ -55,7 +55,7 @@ def test_openai_tool_wrapper_allows_valid_execution() -> None:
     assert guarded() == "sent"
 
 
-def test_openai_call_wrapper_blocks_non_allow_decision() -> None:
+def test_openai_call_wrapper_blocks_non_proceed_decision() -> None:
     called = False
 
     def sdk_call() -> str:

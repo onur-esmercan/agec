@@ -1,4 +1,4 @@
-"""Five-minute CTO demo for AGEC SDK v0.1."""
+"""Five-minute CTO demo for AGEC SDK v0.2."""
 
 from agec import (
     AGEC,
@@ -54,12 +54,12 @@ def main() -> None:
     audit_log = AuditLog()
     agec = AGEC(audit_log=audit_log)
 
-    print("AGEC SDK v0.1 CTO demo")
+    print("AGEC SDK v0.2 CTO demo")
     print("Pre-execution governance layer, not an agent framework.")
     print()
 
-    allow = agec.validate(_intent(), _context(), _path())
-    _print_decision("1. Valid request", allow.status, allow.reason)
+    proceed = agec.validate(_intent(), _context(), _path())
+    _print_decision("1. Valid request", proceed.status, proceed.reason)
 
     stale_context = agec.validate(_intent(), _context("stale"), _path())
     _print_decision("2. Stale context", stale_context.status, stale_context.reason)
@@ -85,7 +85,7 @@ def main() -> None:
 
     print()
     print(f"Audit events recorded: {len(audit_log.events)}")
-    print("Statuses: allow / review / suspend / halt / reauthorize")
+    print("Statuses: proceed / review / suspend / halt / reauthorize")
 
 
 if __name__ == "__main__":

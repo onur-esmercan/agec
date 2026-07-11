@@ -11,7 +11,7 @@ from .models import Context, ExecutionPath, Intent
 from .path import ApprovedPathRegistry
 
 _PRECEDENCE = {
-    "allow": 0,
+    "proceed": 0,
     "review": 1,
     "reauthorize": 2,
     "suspend": 3,
@@ -39,7 +39,7 @@ class AGECValidator:
         context: Context,
         execution_path: ExecutionPath,
     ) -> GovernanceDecision:
-        """Run the AGEC v0.1 decision table."""
+        """Run the AGEC decision table."""
         agec_id = f"agec_{uuid.uuid4().hex[:12]}"
 
         intent_status, intent_score, intent_reason = self._validate_intent(intent)
@@ -86,7 +86,7 @@ class AGECValidator:
             return "halt", 0.0, "Intent confidence must be between 0.0 and 1.0."
         if intent.confidence < self.minimum_intent_confidence:
             return "review", intent.confidence, "Intent is ambiguous."
-        return "allow", intent.confidence, "Intent validated."
+        return "proceed", intent.confidence, "Intent validated."
 
     def _reason_for(
         self,
@@ -95,7 +95,7 @@ class AGECValidator:
         context_reason: str,
         path_reason: str,
     ) -> str:
-        if status == "allow":
+        if status == "proceed":
             return "Intent, context and execution path validated."
         if status == "review":
             return context_reason if context_reason != "Context validated." else intent_reason

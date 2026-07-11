@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_build_scenarios_cover_all_decision_statuses() -> None:
     decisions = run_demo(stream=NoneWriter())
     assert [decision.status for decision in decisions] == [
-        "allow",
+        "proceed",
         "review",
         "suspend",
         "halt",
@@ -33,7 +33,7 @@ def test_main_writes_audit_file(tmp_path: Path) -> None:
     audit_events = [json.loads(line) for line in audit_file.read_text().splitlines()]
     assert len(audit_events) == 5
     assert {event["event_type"] for event in audit_events} == {
-        "validation.allow",
+        "validation.proceed",
         "validation.review",
         "validation.suspend",
         "validation.halt",
@@ -55,7 +55,7 @@ def test_module_demo_runs_from_command_line() -> None:
     )
 
     assert "AGEC SDK demo" in result.stdout
-    assert "Valid sales campaign: allow" in result.stdout
+    assert "Valid sales campaign: proceed" in result.stdout
     assert "Unknown execution path: reauthorize" in result.stdout
 
 

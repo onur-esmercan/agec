@@ -33,7 +33,7 @@ class DemoScenario:
 
 
 def build_scenarios() -> list[DemoScenario]:
-    """Return demo scenarios covering each AGEC v0.1 decision status."""
+    """Return demo scenarios covering each AGEC decision status."""
     return [
         DemoScenario(
             label="Valid sales campaign",
@@ -159,7 +159,7 @@ def run_demo(
         print(f"   audit_id: {decision.audit_id}", file=stream)
 
     print("", file=stream)
-    print("Statuses: allow / review / suspend / halt / reauthorize", file=stream)
+    print("Statuses: proceed / review / suspend / halt / reauthorize", file=stream)
     print(f"Audit events recorded: {len(audit_log.events)}", file=stream)
 
     if audit_file:

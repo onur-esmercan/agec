@@ -1,6 +1,6 @@
 """Audit logging for AGEC governance decisions.
 
-Records every validation allow/deny event with a timestamp and
+Records every validation proceed/deny event with a timestamp and
 structured metadata. Events can be persisted to and loaded from
 JSON files for replay and compliance auditing.
 """
@@ -21,7 +21,7 @@ class AuditEvent:
 
     Attributes:
         agec_id: UUID of the AGEC context that produced this event.
-        event_type: Dot-separated event type, e.g. ``validation.allowed``.
+        event_type: Dot-separated event type, e.g. ``validation.proceed``.
         message: Human-readable description of the outcome.
         metadata: Arbitrary structured data attached to the event.
         timestamp: ISO-8601 UTC timestamp of when the event was recorded.
@@ -45,7 +45,7 @@ class AuditLog:
     Example::
 
         log = AuditLog()
-        log.record("abc-123", "validation.allowed", "Passed.", {"intent": "send_email"})
+        log.record("abc-123", "validation.proceed", "Passed.", {"intent": "send_email"})
         log.save_json("audit.jsonl")
         restored = AuditLog.load_json("audit.jsonl")
     """

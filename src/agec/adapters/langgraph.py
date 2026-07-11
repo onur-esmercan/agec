@@ -9,7 +9,7 @@ from typing import Any, TypeVar, cast
 from agec.client import AGEC
 from agec.models import Context, ExecutionPath, Intent
 
-from .base import require_allow, resolve_callable_input
+from .base import require_proceed, resolve_callable_input
 from .typing import CallableInput
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -37,7 +37,7 @@ def wrap_langgraph_node(
             ExecutionPath,
             resolve_callable_input(cast(CallableInput, execution_path), state),
         )
-        require_allow(
+        require_proceed(
             agec=agec,
             intent=resolved_intent,
             context=resolved_context,
