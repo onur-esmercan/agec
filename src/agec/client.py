@@ -56,7 +56,7 @@ class AGEC:
 
         def guarded(*args: Any, **kwargs: Any) -> Any:
             decision = self.validate(intent, context, execution_path)
-            if decision.status != "allow":
+            if decision.status != "proceed":
                 raise PermissionError(decision.reason)
             return func(*args, **kwargs)
 

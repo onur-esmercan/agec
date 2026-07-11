@@ -11,7 +11,7 @@ from .decisions import GovernanceDecision
 from .models import Context, ExecutionPath, Intent
 from .validator import AGECValidator, validate
 
-__version__ = "0.1.3"
+__version__ = "0.2.0"
 
 __all__ = [
     "AGEC",

@@ -22,7 +22,7 @@ def validate_context(context: Context) -> tuple[str, float, str]:
         return "suspend", 0.0, f"Context fact is invalid: {invalid_fact}"
 
     score = min(1.0, 0.70 + (0.06 * len(context.facts)))
-    return "allow", round(score, 2), "Context validated."
+    return "proceed", round(score, 2), "Context validated."
 
 
 def _find_invalid_fact(facts: dict[str, Any]) -> str | None:

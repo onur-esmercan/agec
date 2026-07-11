@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-07-11
+
+### Changed
+
+- Standardized the successful governance decision status as `proceed` across
+  the SDK, adapters, CLI demo, examples, tests, and documentation.
+- Renamed the shared adapter primitive to `require_proceed`.
+
+### Release Notes
+
+- This is a breaking terminology release for consumers that compare
+  `GovernanceDecision.status` strings or import adapter guard primitives.
+
 ## [0.1.3] - 2026-07-05
 
 ### Added
@@ -43,7 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AGEC` client for validating `Intent + Context + ExecutionPath` before tool execution.
 - `Intent`, `Context`, and `ExecutionPath` data models.
 - `GovernanceDecision` result object with `agec_id`, decision `status`, component scores, reason, and `audit_id`.
-- `AGECValidator` deterministic MVP decision table for `allow`, `review`, `suspend`, `halt`, and `reauthorize`.
+- `AGECValidator` deterministic MVP decision table for `proceed`, `review`, `suspend`, `halt`, and `reauthorize`.
 - `ApprovedPathRegistry` with default approved paths for price-campaign and coding-agent flows.
 - `AuditLog` append-only in-memory log with `save_json` / `load_json` JSONL persistence.
 - `AGEC.wrap_callable(...)` helper for guarding regular Python callables before execution.

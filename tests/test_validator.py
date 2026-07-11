@@ -1,4 +1,4 @@
-"""Tests for the AGEC SDK v0.1 API."""
+"""Tests for the AGEC SDK API."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -38,10 +38,10 @@ def _path(steps: list[str] | None = None, path_id: str | None = "price_campaign_
     )
 
 
-def test_valid_intent_context_and_path_are_allowed() -> None:
+def test_valid_intent_context_and_path_proceed() -> None:
     decision = AGEC().validate(_intent(), _context(), _path())
 
-    assert decision.status == "allow"
+    assert decision.status == "proceed"
     assert decision.intent_score == 0.91
     assert decision.context_score == 0.88
     assert decision.path_score == 1.0
@@ -51,7 +51,7 @@ def test_valid_intent_context_and_path_are_allowed() -> None:
 
 def test_convenience_validate_function() -> None:
     decision = validate(_intent(), _context(), _path())
-    assert decision.status == "allow"
+    assert decision.status == "proceed"
 
 
 def test_invalid_intent_halts() -> None:
@@ -115,14 +115,14 @@ def test_modified_path_halts() -> None:
     assert "modified" in decision.reason
 
 
-def test_custom_approved_path_can_be_supplied() -> None:
+def test_custom_approved_path_can_proceed() -> None:
     agec = AGEC(approved_paths={"custom_v1": ["tool.one", "tool.two"]})
     decision = agec.validate(
         Intent(type="custom", source="test", confidence=0.99),
         Context(facts={"ready": True}),
         ExecutionPath(steps=["tool.one", "tool.two"], approved_path_id="custom_v1"),
     )
-    assert decision.status == "allow"
+    assert decision.status == "proceed"
 
 
 def test_audit_log_records_decisions_and_persists_jsonl() -> None:
@@ -133,7 +133,7 @@ def test_audit_log_records_decisions_and_persists_jsonl() -> None:
 
     assert len(log.events) == 1
     assert log.events[0].audit_id == decision.audit_id
-    assert log.events[0].event_type == "validation.allow"
+    assert log.events[0].event_type == "validation.proceed"
 
     with TemporaryDirectory() as tmp:
         audit_file = Path(tmp) / "audit.jsonl"

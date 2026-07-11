@@ -16,17 +16,17 @@ class AGECExecutionBlocked(PermissionError):
         super().__init__(decision.reason)
 
 
-def require_allow(
+def require_proceed(
     *,
     agec: AGEC | None,
     intent: Intent,
     context: Context,
     execution_path: ExecutionPath,
 ) -> GovernanceDecision:
-    """Validate execution and raise unless the decision is ``allow``."""
+    """Validate execution and raise unless the decision is ``proceed``."""
     client = agec or AGEC()
     decision = client.validate(intent, context, execution_path)
-    if decision.status != "allow":
+    if decision.status != "proceed":
         raise AGECExecutionBlocked(decision)
     return decision
 

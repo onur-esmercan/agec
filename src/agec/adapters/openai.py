@@ -13,7 +13,7 @@ from typing import Any, TypeVar
 from agec.client import AGEC
 from agec.models import Context, ExecutionPath, Intent
 
-from .base import require_allow
+from .base import require_proceed
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -30,7 +30,7 @@ def wrap_openai_tool(
 
     @wraps(tool)
     def guarded(*args: Any, **kwargs: Any) -> Any:
-        require_allow(
+        require_proceed(
             agec=agec,
             intent=intent,
             context=context,
