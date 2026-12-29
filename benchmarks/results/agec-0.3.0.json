@@ -5,9 +5,9 @@
     "platform": "Windows-11-10.0.26300-SP0",
     "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
     "cpu_count": 8,
-    "commit": "07b4f3c",
-    "dirty_tree": true,
-    "date_utc": "2026-12-29T15:14:41+00:00",
+    "commit": "0eeaefc",
+    "dirty_tree": false,
+    "date_utc": "2026-12-29T15:28:51+00:00",
     "encoder": "HashingEncoder(768)",
     "similarity_threshold": 0.92,
     "seed": 2026,
@@ -1152,38 +1152,38 @@
   },
   "T3_encode_latency_embedding": {
     "n": 200,
-    "p50_ms": 22.99,
-    "p95_ms": 32.88
+    "p50_ms": 24.69,
+    "p95_ms": 33.35
   },
   "T3_latency_sdk_semantic_on": {
     "n": 5100,
-    "p50_us": 1096.4,
-    "p95_us": 1813.0,
-    "p99_us": 2411.8,
-    "mean_us": 1199.7
+    "p50_us": 1126.4,
+    "p95_us": 1801.6,
+    "p99_us": 2282.4,
+    "mean_us": 1227.8
   },
   "T3_latency_sdk_semantic_off": {
     "n": 5100,
-    "p50_us": 83.3,
-    "p95_us": 146.5,
-    "p99_us": 207.9,
-    "mean_us": 91.7
+    "p50_us": 87.0,
+    "p95_us": 169.6,
+    "p99_us": 233.8,
+    "mean_us": 100.4
   },
   "T3_latency_http": {
     "n": 600,
-    "p50_ms": 12.91,
-    "p95_ms": 17.83,
-    "p99_ms": 24.76,
+    "p50_ms": 15.39,
+    "p95_ms": 18.57,
+    "p99_ms": 25.65,
     "note": "loopback HTTP, one client, keep-alive off"
   },
   "T4_early_block": {
     "blocked_scenarios": 660,
     "tool_calls_prevented": 2460,
     "decisions": 1020,
-    "validation_overhead_ms_semantic_on": 1223.7,
-    "validation_overhead_ms_semantic_off": 93.5,
-    "breakeven_tool_cost_ms_semantic_on": 0.497,
-    "breakeven_tool_cost_ms_semantic_off": 0.038
+    "validation_overhead_ms_semantic_on": 1252.4,
+    "validation_overhead_ms_semantic_off": 102.4,
+    "breakeven_tool_cost_ms_semantic_on": 0.509,
+    "breakeven_tool_cost_ms_semantic_off": 0.042
   },
   "T5_determinism": {
     "scenarios": 1020,
