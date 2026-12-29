@@ -23,6 +23,10 @@ class Context:
 
     facts: dict[str, Any] = field(default_factory=dict)
     context_hash: str | None = None
+    # Optional semantic state (patent claims 1(i), 5): a 768-4096 dimensional
+    # context_vector, or text that the configured encoder turns into one.
+    context_vector: list[float] | None = None
+    text: str | None = None
 
     def deterministic_hash(self) -> str:
         """Return a stable hash for the current facts."""
@@ -39,5 +43,10 @@ class ExecutionPath:
 
     def deterministic_hash(self) -> str:
         """Return a stable hash for the ordered tool list."""
-        raw = json.dumps(self.steps, separators=(",", ":"))
-        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        return path_hash(self.steps)
+
+
+def path_hash(steps: list[str]) -> str:
+    """SHA-256 digest of an ordered tool list (same list -> same digest)."""
+    raw = json.dumps(list(steps), separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()

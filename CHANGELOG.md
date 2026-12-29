@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - unreleased
+
+### Added
+
+- Semantic state stage: `Context.context_vector` (768-4096 dims) or `Context.text`
+  with a pluggable `ContextEncoder`; `SemanticStateStore` keeps approved contexts per
+  intent and path; cosine similarity threshold 0.92 (`review` on drift, `suspend` on
+  mismatch). `HashingEncoder`: deterministic, dependency-free local encoder.
+- Resource access stage: `ResourceAccess`, `ResourceGrant`, `ResourcePolicy`
+  (resource, action and scope per intent).
+- SHA-256 path binding: approved paths are stored and compared by digest;
+  `AGEC.register_path()` returns the digest.
+- `GovernanceDecision` fields: `semantic_score`, `resource_score`, `failed_stage`,
+  `path_hash`, `decision_hash` (identical inputs give the identical hash).
+- Lifecycle: `AGECSession` with seven states (`AGECState`), TTL, `monitor()` for
+  intent change, semantic drift and resource violations; `InvalidTransition`.
+- Hash-chained audit events (`prev_hash`, `event_hash`) and `AuditLog.verify()`.
+- `agec-serve`: stdlib HTTP validation service. MCP tool functions:
+  `agec.adapters.create_mcp_tools()`.
+- Dockerfile for the service.
+
+### Compatibility
+
+- The 0.2 API is unchanged; all new parameters are optional.
+
 ## [0.2.0] - 2026-07-11
 
 ### Changed

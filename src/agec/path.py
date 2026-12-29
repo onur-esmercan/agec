@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .models import ExecutionPath
+from .models import ExecutionPath, path_hash
 
 DEFAULT_APPROVED_PATHS: dict[str, list[str]] = {
     "price_campaign_v1": [
@@ -26,6 +26,17 @@ class ApprovedPathRegistry:
         self._paths = dict(DEFAULT_APPROVED_PATHS)
         if approved_paths:
             self._paths.update(approved_paths)
+        # Patent claim 1(ii): approved paths are bound by their SHA-256 digest.
+        self._hashes = {pid: path_hash(steps) for pid, steps in self._paths.items()}
+
+    def register(self, path_id: str, steps: list[str]) -> str:
+        """Register (or replace) an approved path and return its SHA-256 digest."""
+        self._paths[path_id] = list(steps)
+        self._hashes[path_id] = path_hash(steps)
+        return self._hashes[path_id]
+
+    def approved_hash(self, path_id: str) -> str | None:
+        return self._hashes.get(path_id)
 
     def evaluate(self, execution_path: ExecutionPath) -> tuple[str, float, str]:
         """Return ``(status, score, reason)`` for an execution path."""
@@ -35,11 +46,11 @@ class ApprovedPathRegistry:
         if not execution_path.approved_path_id:
             return "reauthorize", 0.0, "Execution path has no approved_path_id."
 
-        approved_steps = self._paths.get(execution_path.approved_path_id)
-        if approved_steps is None:
+        approved = self._hashes.get(execution_path.approved_path_id)
+        if approved is None:
             return "reauthorize", 0.0, "Execution path is unknown."
 
-        if approved_steps != execution_path.steps:
+        if approved != execution_path.deterministic_hash():
             return "halt", 0.0, "Execution path was modified from the approved path."
 
         return "proceed", 1.0, "Execution path validated."

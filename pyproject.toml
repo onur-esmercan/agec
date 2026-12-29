@@ -1,6 +1,6 @@
 [project]
 name = "agec"
-version = "0.2.0"
+version = "0.3.0"
 description = "Pre-execution governance SDK for AI agents"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,11 +25,13 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
+agec-serve = "agec.service:main"
 agec-demo = "agec.demo:main"
 
 [project.optional-dependencies]
 openai = ["openai>=1.0"]
 langgraph = ["langgraph>=0.2"]
+embeddings = ["fastembed>=0.4"]
 dev = ["pytest>=8.0", "pytest-cov"]
 
 [project.urls]
