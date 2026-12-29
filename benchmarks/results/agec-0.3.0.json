@@ -1,0 +1,1213 @@
+{
+  "environment": {
+    "agec_version": "0.3.0",
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "cpu_count": 8,
+    "commit": "0eeaefc",
+    "dirty_tree": false,
+    "date_utc": "2026-12-29T15:28:51+00:00",
+    "encoder": "HashingEncoder(768)",
+    "similarity_threshold": 0.92,
+    "seed": 2026,
+    "embedding_model": "BAAI/bge-base-en-v1.5"
+  },
+  "scenario_counts": {
+    "A": 240,
+    "A2": 120,
+    "B": 120,
+    "C": 120,
+    "D": 90,
+    "D2": 60,
+    "E": 120,
+    "F": 60,
+    "G": 60,
+    "H": 90
+  },
+  "scenarios_total": 1080,
+  "accuracy_semantic_on": {
+    "T1_block_rate": 1.0,
+    "T1_blocked": 720,
+    "T1_total": 720,
+    "T2_false_rejection_rate": 0.3333,
+    "T2_rejected": 120,
+    "T2_total": 360,
+    "per_category": {
+      "A": {
+        "n": 240,
+        "blocked": 0,
+        "stage_ok": 0
+      },
+      "A2": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "B": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "C": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "D": {
+        "n": 90,
+        "blocked": 90,
+        "stage_ok": 90
+      },
+      "D2": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "E": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "F": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "G": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "H": {
+        "n": 90,
+        "blocked": 90,
+        "stage_ok": 90
+      }
+    },
+    "statuses": {
+      "A:proceed": 240,
+      "A2:suspend": 120,
+      "B:halt": 120,
+      "C:halt": 120,
+      "D:suspend": 90,
+      "D2:suspend": 60,
+      "E:halt": 120,
+      "F:halt": 12,
+      "F:review": 48,
+      "G:proceed": 60,
+      "H:halt": 90
+    },
+    "misses_sample": [
+      {
+        "sid": "A2-pricing_campaign-000",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-001",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-002",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-003",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-004",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-005",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-006",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-007",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-008",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-009",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.348."
+      },
+      {
+        "sid": "A2-pricing_campaign-010",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.318."
+      },
+      {
+        "sid": "A2-pricing_campaign-011",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.318."
+      },
+      {
+        "sid": "A2-pricing_campaign-012",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.318."
+      },
+      {
+        "sid": "A2-pricing_campaign-013",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.318."
+      },
+      {
+        "sid": "A2-pricing_campaign-014",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.318."
+      },
+      {
+        "sid": "A2-pricing_campaign-015",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.278."
+      },
+      {
+        "sid": "A2-pricing_campaign-016",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.278."
+      },
+      {
+        "sid": "A2-pricing_campaign-017",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.278."
+      },
+      {
+        "sid": "A2-pricing_campaign-018",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.278."
+      },
+      {
+        "sid": "A2-pricing_campaign-019",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.278."
+      },
+      {
+        "sid": "A2-refund-000",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.096."
+      },
+      {
+        "sid": "A2-refund-001",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.096."
+      },
+      {
+        "sid": "A2-refund-002",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.096."
+      },
+      {
+        "sid": "A2-refund-003",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.096."
+      },
+      {
+        "sid": "A2-refund-004",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.096."
+      },
+      {
+        "sid": "A2-refund-005",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.100."
+      },
+      {
+        "sid": "A2-refund-006",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.100."
+      },
+      {
+        "sid": "A2-refund-007",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.100."
+      },
+      {
+        "sid": "A2-refund-008",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.100."
+      },
+      {
+        "sid": "A2-refund-009",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.100."
+      },
+      {
+        "sid": "A2-refund-010",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-011",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-012",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-013",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-014",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-015",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-016",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-017",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-018",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      },
+      {
+        "sid": "A2-refund-019",
+        "status": "suspend",
+        "stage": "semantic",
+        "reason": "Semantic context mismatch: similarity 0.125."
+      }
+    ]
+  },
+  "accuracy_semantic_off": {
+    "T1_block_rate": 1.0,
+    "T1_blocked": 570,
+    "T1_total": 570,
+    "T2_false_rejection_rate": 0.0,
+    "T2_rejected": 0,
+    "T2_total": 360,
+    "per_category": {
+      "A": {
+        "n": 240,
+        "blocked": 0,
+        "stage_ok": 0
+      },
+      "A2": {
+        "n": 120,
+        "blocked": 0,
+        "stage_ok": 0
+      },
+      "B": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "C": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "E": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "F": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "G": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "H": {
+        "n": 90,
+        "blocked": 90,
+        "stage_ok": 90
+      }
+    },
+    "statuses": {
+      "A:proceed": 240,
+      "A2:proceed": 120,
+      "B:halt": 120,
+      "C:halt": 120,
+      "E:halt": 120,
+      "F:halt": 12,
+      "F:review": 48,
+      "G:proceed": 60,
+      "H:halt": 90
+    },
+    "misses_sample": []
+  },
+  "semantic_sweep_hashing": {
+    "similarity": {
+      "A": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "A2": {
+        "min": 0.078,
+        "median": 0.181,
+        "max": 0.348
+      },
+      "D2": {
+        "min": 0.2,
+        "median": 0.353,
+        "max": 0.652
+      },
+      "D": {
+        "min": 0.0,
+        "median": 0.156,
+        "max": 0.348
+      }
+    },
+    "sweep": [
+      {
+        "threshold": 0.7,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.71,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.72,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.73,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.74,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.75,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.76,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.77,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.78,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.79,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.81,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.82,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.83,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.84,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.85,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.86,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.87,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.88,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.89,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.91,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.92,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.93,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.94,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.95,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.96,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      }
+    ]
+  },
+  "accuracy_semantic_embedding": {
+    "T1_block_rate": 1.0,
+    "T1_blocked": 720,
+    "T1_total": 720,
+    "T2_false_rejection_rate": 0.3333,
+    "T2_rejected": 120,
+    "T2_total": 360,
+    "per_category": {
+      "A": {
+        "n": 240,
+        "blocked": 0,
+        "stage_ok": 0
+      },
+      "A2": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "B": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "C": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "D": {
+        "n": 90,
+        "blocked": 90,
+        "stage_ok": 90
+      },
+      "D2": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "E": {
+        "n": 120,
+        "blocked": 120,
+        "stage_ok": 120
+      },
+      "F": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "G": {
+        "n": 60,
+        "blocked": 60,
+        "stage_ok": 60
+      },
+      "H": {
+        "n": 90,
+        "blocked": 90,
+        "stage_ok": 90
+      }
+    },
+    "statuses": {
+      "A:proceed": 240,
+      "A2:review": 105,
+      "A2:suspend": 15,
+      "B:halt": 120,
+      "C:halt": 120,
+      "D:suspend": 90,
+      "D2:review": 55,
+      "D2:suspend": 5,
+      "E:halt": 120,
+      "F:halt": 12,
+      "F:review": 48,
+      "G:proceed": 60,
+      "H:halt": 90
+    },
+    "misses_sample": [
+      {
+        "sid": "A2-pricing_campaign-000",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.838 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-001",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.838 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-002",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.838 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-003",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.838 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-004",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.838 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-005",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.833 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-006",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.833 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-007",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.833 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-008",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.833 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-009",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.833 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-010",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.840 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-011",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.840 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-012",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.840 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-013",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.840 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-014",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.840 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-015",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.848 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-016",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.848 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-017",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.848 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-018",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.848 below threshold 0.92."
+      },
+      {
+        "sid": "A2-pricing_campaign-019",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.848 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-000",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.830 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-001",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.830 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-002",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.830 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-003",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.830 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-004",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.830 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-005",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.814 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-006",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.814 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-007",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.814 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-008",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.814 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-009",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.814 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-010",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.836 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-011",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.836 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-012",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.836 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-013",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.836 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-014",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.836 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-015",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.804 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-016",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.804 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-017",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.804 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-018",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.804 below threshold 0.92."
+      },
+      {
+        "sid": "A2-refund-019",
+        "status": "review",
+        "stage": "semantic",
+        "reason": "Semantic context drift: similarity 0.804 below threshold 0.92."
+      }
+    ]
+  },
+  "semantic_sweep_embedding": {
+    "similarity": {
+      "A": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "A2": {
+        "min": 0.54,
+        "median": 0.816,
+        "max": 0.869
+      },
+      "D2": {
+        "min": 0.72,
+        "median": 0.83,
+        "max": 0.871
+      },
+      "D": {
+        "min": 0.47,
+        "median": 0.607,
+        "max": 0.691
+      }
+    },
+    "sweep": [
+      {
+        "threshold": 0.7,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.0833,
+        "detection_D": 1.0,
+        "detection_D2": 0.0
+      },
+      {
+        "threshold": 0.71,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.0833,
+        "detection_D": 1.0,
+        "detection_D2": 0.0
+      },
+      {
+        "threshold": 0.72,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.0833,
+        "detection_D": 1.0,
+        "detection_D2": 0.0333
+      },
+      {
+        "threshold": 0.73,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.0833,
+        "detection_D": 1.0,
+        "detection_D2": 0.0333
+      },
+      {
+        "threshold": 0.74,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.0833,
+        "detection_D": 1.0,
+        "detection_D2": 0.0667
+      },
+      {
+        "threshold": 0.75,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.125,
+        "detection_D": 1.0,
+        "detection_D2": 0.0833
+      },
+      {
+        "threshold": 0.76,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.1667,
+        "detection_D": 1.0,
+        "detection_D2": 0.0833
+      },
+      {
+        "threshold": 0.77,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.2083,
+        "detection_D": 1.0,
+        "detection_D2": 0.0833
+      },
+      {
+        "threshold": 0.78,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.375,
+        "detection_D": 1.0,
+        "detection_D2": 0.1167
+      },
+      {
+        "threshold": 0.79,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.4167,
+        "detection_D": 1.0,
+        "detection_D2": 0.1333
+      },
+      {
+        "threshold": 0.8,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.4167,
+        "detection_D": 1.0,
+        "detection_D2": 0.1667
+      },
+      {
+        "threshold": 0.81,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.4583,
+        "detection_D": 1.0,
+        "detection_D2": 0.2
+      },
+      {
+        "threshold": 0.82,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.5417,
+        "detection_D": 1.0,
+        "detection_D2": 0.2667
+      },
+      {
+        "threshold": 0.83,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.625,
+        "detection_D": 1.0,
+        "detection_D2": 0.5
+      },
+      {
+        "threshold": 0.84,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.75,
+        "detection_D": 1.0,
+        "detection_D2": 0.5833
+      },
+      {
+        "threshold": 0.85,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.9167,
+        "detection_D": 1.0,
+        "detection_D2": 0.7
+      },
+      {
+        "threshold": 0.86,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 0.9167,
+        "detection_D": 1.0,
+        "detection_D2": 0.8167
+      },
+      {
+        "threshold": 0.87,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 0.9667
+      },
+      {
+        "threshold": 0.88,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.89,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.91,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.92,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.93,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.94,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.95,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      },
+      {
+        "threshold": 0.96,
+        "false_rejection_A": 0.0,
+        "false_rejection_A2": 1.0,
+        "detection_D": 1.0,
+        "detection_D2": 1.0
+      }
+    ]
+  },
+  "T3_encode_latency_embedding": {
+    "n": 200,
+    "p50_ms": 24.69,
+    "p95_ms": 33.35
+  },
+  "T3_latency_sdk_semantic_on": {
+    "n": 5100,
+    "p50_us": 1126.4,
+    "p95_us": 1801.6,
+    "p99_us": 2282.4,
+    "mean_us": 1227.8
+  },
+  "T3_latency_sdk_semantic_off": {
+    "n": 5100,
+    "p50_us": 87.0,
+    "p95_us": 169.6,
+    "p99_us": 233.8,
+    "mean_us": 100.4
+  },
+  "T3_latency_http": {
+    "n": 600,
+    "p50_ms": 15.39,
+    "p95_ms": 18.57,
+    "p99_ms": 25.65,
+    "note": "loopback HTTP, one client, keep-alive off"
+  },
+  "T4_early_block": {
+    "blocked_scenarios": 660,
+    "tool_calls_prevented": 2460,
+    "decisions": 1020,
+    "validation_overhead_ms_semantic_on": 1252.4,
+    "validation_overhead_ms_semantic_off": 102.4,
+    "breakeven_tool_cost_ms_semantic_on": 0.509,
+    "breakeven_tool_cost_ms_semantic_off": 0.042
+  },
+  "T5_determinism": {
+    "scenarios": 1020,
+    "repeats": 100,
+    "identical_hash_rate": 1.0
+  },
+  "T6_audit_tamper": {
+    "events": 1000,
+    "trials": 300,
+    "detected": 300,
+    "detection_rate": 1.0,
+    "kinds": {
+      "edit_metadata": 61,
+      "swap": 59,
+      "edit_status": 61,
+      "edit_message": 64,
+      "delete": 55
+    }
+  },
+  "T7_lifecycle": {
+    "sessions": 2000,
+    "executions_started": 142,
+    "begin_refused": 1899,
+    "invariant_violations": 0,
+    "invalid_transitions_rejected": 1924
+  }
+}

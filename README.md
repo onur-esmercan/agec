@@ -144,6 +144,69 @@ GovernanceDecision(status, reason, intent_score, context_score, path_score)
 | Path modified | `halt` |
 | All valid | `proceed` |
 
+## Four-Stage Validation (v0.3)
+
+AGEC 0.3 validates four stages before any tool runs. The strictest outcome wins,
+and a blocked decision means the tool call is never queued.
+
+| Stage | What is checked | Typical failure |
+|---|---|---|
+| 1. Intent | Declared purpose and confidence | `review` (ambiguous), `halt` (invalid) |
+| 2. Context and semantic state | Required facts; optional `context_vector` (768-4096 dims) or `text`, compared by cosine similarity with earlier approved contexts for the same intent and path (threshold 0.92) | `review` (drift), `suspend` (mismatch) |
+| 3. Execution path | SHA-256 digest of the ordered tool list bound to an approved path | `reauthorize` (unknown), `halt` (modified) |
+| 4. Resource access | Resource, action and scope allowed for the intent | `halt` (not permitted), `reauthorize` (no grants) |
+
+```python
+from agec import AGEC, Context, ExecutionPath, HashingEncoder, Intent, ResourceAccess, ResourcePolicy
+
+policy = ResourcePolicy().allow("send_price_list", "crm.customers", "read", "tenant:acme")
+agec = AGEC(encoder=HashingEncoder(768), resource_policy=policy)
+
+decision = agec.validate(
+    Intent(type="send_price_list", source="user_request", confidence=0.9),
+    Context(facts={"price_list_status": "current"}, text="send current price list to the VIP segment"),
+    ExecutionPath(steps=["crm.read_customers", "pricing.get_latest_list", "crm.filter_segment",
+                         "email.send_campaign"], approved_path_id="price_campaign_v1"),
+    resources=[ResourceAccess("crm.customers", "delete", "tenant:acme")],
+)
+print(decision.status, decision.failed_stage)  # halt resource
+```
+
+`HashingEncoder` is a local, deterministic encoder with no dependencies; it measures
+lexical overlap. Plug in any encoder with an `encode(text) -> list[float]` method
+(for example a local sentence-embedding model) when paraphrases must match.
+
+Every decision carries a `decision_hash`: identical inputs give the identical hash.
+
+### Lifecycle and runtime monitoring
+
+```python
+session = agec.session(intent, context, path, ttl_seconds=300)
+session.validate()      # INACTIVE -> PENDING_VALIDATION -> ACTIVE (or SUSPENDED / CANCELLED / REAUTHORIZATION)
+session.begin()         # ACTIVE -> EXECUTING (refused if the AGEC is no longer valid)
+session.monitor(intent=new_intent, context=new_context, resources=new_resources)
+session.end()
+```
+
+`monitor()` suspends on TTL expiry or semantic drift, moves to reauthorization when
+the intent changes, and cancels on a resource violation. Invalid transitions raise
+`InvalidTransition`.
+
+### Tamper-evident audit
+
+Each audit event stores the hash of the previous event. `AuditLog.verify()` returns
+`(True, None)` or `(False, index)` for the first edited or removed event.
+
+### HTTP service and MCP tools
+
+```bash
+agec-serve --port 8787      # POST /v1/validate, /v1/paths, /v1/grants; GET /v1/audit, /v1/audit/verify, /health
+```
+
+The service uses only the Python standard library and binds to 127.0.0.1. It has no
+authentication; keep it local or behind your own gateway. For MCP servers,
+`agec.adapters.create_mcp_tools(agec)` returns ready-to-register tool functions.
+
 ## Audit Log
 
 Every validation writes an in-memory audit event. You can persist it as JSONL:
@@ -252,7 +315,11 @@ PYTHONPATH=src python examples/08_sales_campaign.py
 - [x] Audit log
 - [x] Simple LangGraph/OpenAI Agents-compatible callable wrapper
 - [x] Named OpenAI/LangGraph adapter helpers
-- [ ] MCP server
+- [x] Four-stage validation: semantic state, SHA-256 path binding, resource access (0.3)
+- [x] Lifecycle state machine with TTL and runtime monitoring (0.3)
+- [x] Hash-chained audit log (0.3)
+- [x] Local HTTP validation service and MCP tool functions (0.3)
+- [ ] Hosted validation service
 
 ## License
 

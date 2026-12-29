@@ -46,3 +46,5 @@ Thumbs.db
 AGEC_organized_notes.md
 .push-tmp-*
 *.jsonl
+.pytest-tmp/
+benchmarks/results/*.tmp

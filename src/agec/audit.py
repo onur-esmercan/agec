@@ -7,6 +7,7 @@ JSON files for replay and compliance auditing.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import uuid
 from dataclasses import asdict, dataclass
@@ -33,6 +34,20 @@ class AuditEvent:
     message: str
     metadata: dict[str, Any]
     timestamp: str
+    # v0.3 hash chain (patent claim 17 audit record + tamper evidence):
+    # event_hash = SHA-256 of this event (without event_hash) including prev_hash.
+    prev_hash: str = ""
+    event_hash: str = ""
+
+
+GENESIS = "0" * 64
+
+
+def _event_digest(event: AuditEvent) -> str:
+    data = asdict(event)
+    data.pop("event_hash", None)
+    raw = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
 class AuditLog:
@@ -69,17 +84,30 @@ class AuditLog:
             metadata: Optional structured data to attach.
         """
         audit_id = f"audit_{uuid.uuid4().hex[:12]}"
-        self.events.append(
-            AuditEvent(
-                audit_id=audit_id,
-                agec_id=agec_id,
-                event_type=event_type,
-                message=message,
-                metadata=metadata or {},
-                timestamp=datetime.now(timezone.utc).isoformat(),
-            )
+        event = AuditEvent(
+            audit_id=audit_id,
+            agec_id=agec_id,
+            event_type=event_type,
+            message=message,
+            metadata=metadata or {},
+            timestamp=datetime.now(timezone.utc).isoformat(),
+            prev_hash=self.events[-1].event_hash if self.events and self.events[-1].event_hash else GENESIS,
         )
+        event.event_hash = _event_digest(event)
+        self.events.append(event)
         return audit_id
+
+    def verify(self) -> tuple[bool, int | None]:
+        """Check the hash chain. Returns ``(True, None)`` or ``(False, index_of_first_bad_event)``.
+
+        Events written before v0.3 (no hashes) are reported as unverifiable at their index.
+        """
+        prev = GENESIS
+        for i, event in enumerate(self.events):
+            if not event.event_hash or event.prev_hash != prev or _event_digest(event) != event.event_hash:
+                return False, i
+            prev = event.event_hash
+        return True, None
 
     def to_list(self) -> list[dict[str, Any]]:
         """Return all events as a list of plain dicts."""
